@@ -1,4 +1,4 @@
-export default function Footer({ onOpenLegal }) {
+export default function Footer() {
   const year = Math.max(2026, new Date().getFullYear());
 
   return (
@@ -10,24 +10,8 @@ export default function Footer({ onOpenLegal }) {
         </a>
 
         <nav className="footer-legal" aria-label="Legal links">
-          <a
-            href="/privacy.html"
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenLegal('privacy');
-            }}
-          >
-            Privacy Policy
-          </a>
-          <a
-            href="/terms.html"
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenLegal('terms');
-            }}
-          >
-            Terms &amp; Conditions
-          </a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
         </nav>
 
         <p className="copyright">&copy; {year} UP Chunav Poster. All rights reserved.</p>

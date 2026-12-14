@@ -68,57 +68,6 @@ export function ScreenshotModal({ preview, onClose }) {
   );
 }
 
-export function LegalModal({ kind, onClose }) {
-  useEscapeClose(Boolean(kind), onClose);
-
-  const isPrivacy = kind === 'privacy';
-  const title = isPrivacy ? 'Privacy Policy' : 'Terms & Conditions';
-
-  return (
-    <AnimatePresence>
-      {kind ? (
-        <ModalBackdrop onClose={onClose} label={title}>
-          <motion.div
-            className="modal-card modal-card--legal"
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button className="modal-close" type="button" aria-label="Close" onClick={onClose}>
-              &times;
-            </button>
-            <h2>{title}</h2>
-            {isPrivacy ? (
-              <div className="legal-body">
-                <p>
-                  UP Chunav Poster uses the profile name, personal details, selected Uttar Pradesh political parties, and optional photograph you provide solely to personalise poster templates inside the app.
-                </p>
-                <p>
-                  Official release privacy details and support contact information will be published on Google Play when the application launches.
-                </p>
-              </div>
-            ) : (
-              <div className="legal-body">
-                <p>
-                  UP Chunav Poster is an independent poster-making application currently preparing for launch on the Google Play Store.
-                </p>
-                <p>
-                  Political party names are listed solely for template selection and do not imply endorsement or affiliation with any political party.
-                </p>
-              </div>
-            )}
-            <a className="legal-full-link" href={isPrivacy ? '/privacy.html' : '/terms.html'}>
-              Open full {title} page
-            </a>
-          </motion.div>
-        </ModalBackdrop>
-      ) : null}
-    </AnimatePresence>
-  );
-}
-
 function ModalBackdrop({ children, onClose, label }) {
   return (
     <motion.div

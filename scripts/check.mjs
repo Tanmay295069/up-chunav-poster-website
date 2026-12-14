@@ -19,8 +19,8 @@ const requiredPublicAssets = [
   'public/assets/screenshot-profile.jpg',
   'public/assets/layer-backdrop.jpg',
   'public/assets/layer-accent.png',
-  'public/privacy.html',
-  'public/terms.html',
+  'public/privacy-policy.html',
+  'public/terms-and-conditions.html',
 ];
 
 for (const file of requiredPublicAssets) {
@@ -30,14 +30,21 @@ for (const file of requiredPublicAssets) {
 const siteData = await readFile(resolve(root, 'src/data/siteData.js'), 'utf8');
 const hero = await readFile(resolve(root, 'src/components/Hero.jsx'), 'utf8');
 const footer = await readFile(resolve(root, 'src/components/Footer.jsx'), 'utf8');
+const modals = await readFile(resolve(root, 'src/components/Modals.jsx'), 'utf8');
 const css = await readFile(resolve(root, 'src/styles/main.css'), 'utf8');
 const app = await readFile(resolve(root, 'src/App.jsx'), 'utf8');
 
-// Verify Coming Soon section is completely removed
+// Verify Coming Soon section and LegalModal popups are completely removed
 await assert.rejects(stat(resolve(root, 'src/components/ComingSoon.jsx')));
 assert.equal(app.includes('ComingSoon.jsx'), false, 'App must not import ComingSoon section');
+assert.equal(app.includes('LegalModal'), false, 'App must not include LegalModal');
+assert.equal(modals.includes('LegalModal'), false, 'Modals must not include LegalModal');
 assert.equal(css.includes('download-section'), false, 'CSS must not retain download-section styles');
+assert.equal(css.includes('modal-card--legal'), false, 'CSS must not retain legal modal styles');
 assert.ok(footer.includes('id="contact"'), 'Footer must preserve #contact anchor target');
+assert.ok(footer.includes('href="/privacy-policy"'), 'Footer must link directly to /privacy-policy');
+assert.ok(footer.includes('href="/terms-and-conditions"'), 'Footer must link directly to /terms-and-conditions');
+assert.equal(footer.includes('onOpenLegal'), false, 'Footer must not trigger legal popup');
 
 // Verify core constraints
 for (const text of [siteData, hero, footer]) {

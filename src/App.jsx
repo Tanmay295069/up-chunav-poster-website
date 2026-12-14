@@ -6,12 +6,11 @@ import ScreenshotGallery from './components/ScreenshotGallery.jsx';
 import Features from './components/Features.jsx';
 import Parties from './components/Parties.jsx';
 import Footer from './components/Footer.jsx';
-import { ComingSoonModal, LegalModal, ScreenshotModal } from './components/Modals.jsx';
+import { ComingSoonModal, ScreenshotModal } from './components/Modals.jsx';
 
 export default function App() {
   const [soonOpen, setSoonOpen] = useState(false);
   const [preview, setPreview] = useState(null);
-  const [legalKind, setLegalKind] = useState(null);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -28,11 +27,10 @@ export default function App() {
         <Parties />
       </main>
 
-      <Footer onOpenLegal={setLegalKind} />
+      <Footer />
 
       <ComingSoonModal open={soonOpen} onClose={() => setSoonOpen(false)} />
       <ScreenshotModal preview={preview} onClose={() => setPreview(null)} />
-      <LegalModal kind={legalKind} onClose={() => setLegalKind(null)} />
     </MotionConfig>
   );
 }

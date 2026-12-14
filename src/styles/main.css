@@ -773,10 +773,6 @@ button:focus-visible {
   border-radius: 14px;
 }
 
-.modal-card--legal {
-  max-width: 540px;
-}
-
 .modal-logo {
   margin: 0 auto 14px;
 }
@@ -810,16 +806,6 @@ button:focus-visible {
   font-size: 0.94rem;
   line-height: 1.7;
   margin-bottom: 16px;
-}
-
-.legal-body p {
-  margin-bottom: 12px;
-}
-
-.legal-full-link {
-  display: inline-block;
-  font-weight: 600;
-  color: var(--purple-deep);
 }
 
 .modal-close {
